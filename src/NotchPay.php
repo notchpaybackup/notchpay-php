@@ -9,6 +9,12 @@ class NotchPay
     /** @var string The Notch Pay API key to be used for requests. */
     public static string $apiKey;
 
+    /** @var string|null The Private key to be used for requests. */
+    public static ?string $privateKey = null;
+
+    /** @var string|null The Sync ID to be used for requests. */
+    public static ?string $syncId = null;
+
     /** @var string The instance API key, settable once per new instance */
     private $instanceApiKey;
 
@@ -26,6 +32,7 @@ class NotchPay
     /**
      * Sets the API key to be used for requests.
      *
+     * @param string $apiKey
      */
     public static function setApiKey(string $apiKey): void
     {
@@ -33,6 +40,49 @@ class NotchPay
         self::$apiKey = $apiKey;
     }
 
+    /**
+     * @return string|null the Private key used for requests
+     */
+    public static function getPrivateKey(): ?string
+    {
+        return self::$privateKey;
+    }
+
+    /**
+     * Sets the Private key to be used for requests.
+     *
+     * @param string $privateKey
+     */
+    public static function setPrivateKey(string $privateKey): void
+    {
+        self::$privateKey = $privateKey;
+    }
+
+    /**
+     * @return string|null the Sync ID used for requests
+     */
+    public static function getSyncId(): ?string
+    {
+        return self::$syncId;
+    }
+
+    /**
+     * Sets the Sync ID to be used for requests.
+     *
+     * @param string $syncId
+     */
+    public static function setSyncId(string $syncId): void
+    {
+        self::$syncId = $syncId;
+    }
+
+    /**
+     * Validates the API key format
+     *
+     * @param string $apiKey
+     * @return bool
+     * @throws InvalidArgumentException
+     */
     private static function validateApiKey($apiKey): bool
     {
         if ($apiKey == '' || ! is_string($apiKey)) {

@@ -57,6 +57,20 @@ class Payment extends ApiResource
      *
      * @throws InvalidArgumentException
      */
+    public static function charge(string $reference, array $params): array|object
+    {
+        self::validateParams($params, true);
+        $url = static::endPointUrl($reference);
+
+        return static::staticRequest('PUT', $url, $params);
+    }
+
+    /**
+     *
+     * @link https://developer.notchpay.co/#transaction-charge-authorization
+     *
+     * @throws InvalidArgumentException
+     */
     public static function cancel(string $reference): array|object
     {
         $url = static::endPointUrl($reference);

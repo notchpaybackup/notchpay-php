@@ -62,16 +62,28 @@ trait Request
      */
     protected static function setRequestOptions(): void
     {
+        $headers = [
+            'Authorization' => NotchPay::$apiKey,
+            'Content-Type' => 'application/json',
+            'Accept' => 'application/json',
+            'User-Agent' => 'NotchPay/PHP Client'
+        ];
+        
+        // Add Private key if set
+        if (NotchPay::$privateKey !== null) {
+            $headers['X-Grant'] = NotchPay::$privateKey;
+        }
+        
+        // Add Sync ID if set
+        if (NotchPay::$syncId !== null) {
+            $headers['X-Sync'] = NotchPay::$syncId;
+        }
+        
         static::$client = new Client(
             [
                 'base_uri' => NotchPay::$apiBase,
                 'verify' => false,
-                'headers' => [
-                    'Authorization' => NotchPay::$apiKey,
-                    'Content-Type' => 'application/json',
-                    'Accept' => 'application/json',
-                    'User-Agent' => 'NotchPay/PHP Client'
-                ],
+                'headers' => $headers,
             ]
         );
     }
@@ -86,7 +98,7 @@ trait Request
                 NotchPay::$apiBase . '/' . $url,
                 ['body' => json_encode($body)]
             );
-        } catch (ClientException | ServerExceptionn | ConnectException $e ) {
+        } catch (ClientException | ConnectException $e ) {
             if($e instanceof ConnectException) {
                 throw new ApiException("Notch Pay Server unreachable");
             }
