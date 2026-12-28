@@ -82,7 +82,7 @@ trait Request
         static::$client = new Client(
             [
                 'base_uri' => NotchPay::$apiBase,
-                'verify' => false,
+                'verify' => true,
                 'headers' => $headers,
             ]
         );

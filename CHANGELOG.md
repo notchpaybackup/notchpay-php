@@ -2,6 +2,11 @@
 
 All notable changes to `notchpay-php` will be documented in this file.
 
+## 2.0.1 - 2026-12-28
+
+### Security
+- Enable TLS certificate verification for all API requests. Previous releases created the HTTP client with `verify => false`, so the server certificate of the API host was not validated. Upgrading is strongly recommended.
+
 ## 2.0.0 - 2025-05-21
 
 ### Added
